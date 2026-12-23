@@ -31,6 +31,15 @@
     try{ if((Intl.DateTimeFormat().resolvedOptions().timeZone||'').indexOf('Europe/')===0) return 'es'; }catch(e){}
     return 'cl';
   }
+  function idioma(){
+    try{ var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase(); if(q==='es'||q==='en') return q; }catch(e){}
+    var p=prefs(); if(p.lang==='es'||p.lang==='en') return p.lang;
+    return ((navigator.language||'es').toLowerCase().indexOf('en')===0)?'en':'es';
+  }
+  var LANG=idioma();
+  var TX={es:{pais:'País',back:'Volver a la web',load:'Cargando…',tag:'Agentes de IA para clínicas estéticas',priv:'Privacidad',term:'Términos',aviso:'Aviso legal',err:'No se pudo cargar el documento. Recarga en unos segundos o escríbenos a contacto@belaralab.com.',home:'Belara, inicio'},
+          en:{pais:'Country',back:'Back to the website',load:'Loading…',tag:'AI agents for aesthetic clinics',priv:'Privacy',term:'Terms',aviso:'Legal notice',err:'The document could not be loaded. Reload in a few seconds or email us at contacto@belaralab.com.',home:'Belara, home'}};
+  var T=TX[LANG];
 
   if(!document.getElementById('bl-legal-fonts')){
     var l=document.createElement('link'); l.id='bl-legal-fonts'; l.rel='stylesheet';
@@ -45,6 +54,7 @@
 .belara-legal .bl-lh img{height:22px;width:auto;display:block}\
 .belara-legal .bl-lh-r{display:flex;align-items:center;gap:16px;flex-wrap:wrap}\
 .belara-legal .bl-back{color:#F2EEEB;font-size:14px;font-weight:500;text-decoration:none;border-bottom:1px solid #F7E08F;padding-bottom:2px}\
+.belara-legal .bl-segs{display:flex;gap:8px;flex-wrap:wrap}\
 .belara-legal .bl-seg{display:inline-flex;border:1px solid #D9D2CC;border-radius:999px;padding:2px}\
 .belara-legal .bl-seg button{appearance:none;-webkit-appearance:none;background:transparent;border:0;border-radius:999px;color:#F2EEEB;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:0 12px;min-height:30px;cursor:pointer}\
 .belara-legal .bl-seg button[aria-pressed="true"]{background:#F2EEEB;color:#40372F}\
@@ -73,27 +83,34 @@
 
   var wrap=document.createElement('div'); wrap.className='belara-legal'; wrap.setAttribute('lang','es');
   wrap.innerHTML='<header class="bl-lh"><div class="bl-lh-in">'+
-    '<a href="/" aria-label="Belara, inicio"><img src="'+LOGO+'" alt="Belara"></a>'+
-    '<div class="bl-lh-r"><div class="bl-seg" role="group" aria-label="País"><button type="button" data-p="cl">Chile</button><button type="button" data-p="es">España</button></div>'+
-    '<a class="bl-back" href="/">Volver a la web</a></div></div></header>'+
-    '<main><p style="text-align:center;color:#736558">Cargando…</p></main>'+
-    '<footer class="bl-lf"><div class="bl-lf-in"><span>© 2026 Belara · Agentes de IA para clínicas estéticas</span>'+
-    '<nav aria-label="Legal"><a href="/politica-de-privacidad">Privacidad</a><a href="/terminos-y-condiciones">Términos</a><a href="/terminos-y-condiciones#aviso-legal">Aviso legal</a><a href="mailto:contacto@belaralab.com">contacto@belaralab.com</a></nav></div></footer>';
+    '<a href="/" aria-label="'+T.home+'"><img src="'+LOGO+'" alt="Belara"></a>'+
+    '<div class="bl-lh-r"><div class="bl-segs"><div class="bl-seg" role="group" aria-label="'+T.pais+'"><button type="button" data-p="cl">Chile</button><button type="button" data-p="es">'+(LANG==='en'?'Spain':'España')+'</button></div>'+
+    '<div class="bl-seg" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="'+(LANG==='es')+'">ES</button><button type="button" data-l="en" aria-pressed="'+(LANG==='en')+'">EN</button></div></div>'+
+    '<a class="bl-back" href="/">'+T.back+'</a></div></div></header>'+
+    '<main><p style="text-align:center;color:#736558">'+T.load+'</p></main>'+
+    '<footer class="bl-lf"><div class="bl-lf-in"><span>© 2026 Belara · '+T.tag+'</span>'+
+    '<nav aria-label="Legal"><a href="/politica-de-privacidad">'+T.priv+'</a><a href="/terminos-y-condiciones">'+T.term+'</a><a href="/terminos-y-condiciones#aviso-legal">'+T.aviso+'</a><a href="mailto:contacto@belaralab.com">contacto@belaralab.com</a></nav></div></footer>';
   box.innerHTML=''; box.appendChild(wrap);
 
   function setPais(p,save){
     wrap.classList.remove('bl-pais-cl','bl-pais-es'); wrap.classList.add('bl-pais-'+p);
-    wrap.setAttribute('lang',p==='es'?'es-ES':'es-CL');
+    wrap.setAttribute('lang',LANG==='en'?'en':(p==='es'?'es-ES':'es-CL'));
     wrap.querySelectorAll('[data-p]').forEach(function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-p')===p)); });
     if(save){ try{ var x=prefs(); x.cur=(p==='es'?'EUR':'CLP'); localStorage.setItem(KEY,JSON.stringify(x)); }catch(e){} }
   }
-  wrap.addEventListener('click',function(e){ var b=e.target.closest('[data-p]'); if(b) setPais(b.getAttribute('data-p'),true); });
+  wrap.addEventListener('click',function(e){
+    var b=e.target.closest('[data-p]'); if(b) setPais(b.getAttribute('data-p'),true);
+    var l=e.target.closest('[data-l]'); if(l && l.getAttribute('data-l')!==LANG){
+      try{ var x=prefs(); x.lang=l.getAttribute('data-l'); localStorage.setItem(KEY,JSON.stringify(x)); }catch(err){}
+      try{ var u=new URL(location.href); u.searchParams.set('lang',l.getAttribute('data-l')); location.href=u.toString(); }catch(err){ location.reload(); }
+    }
+  });
   setPais(pais(),false);
 
-  fetch(BASE+'legal/'+doc+'.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(html){
+  fetch(BASE+'legal/'+doc+(LANG==='en'?'.en':'')+'.html?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(html){
     wrap.querySelector('main').innerHTML=html;
     if(location.hash){ var t=document.getElementById(location.hash.slice(1)); if(t) setTimeout(function(){ t.scrollIntoView(); },50); }
   }).catch(function(){
-    wrap.querySelector('main').innerHTML='<p style="text-align:center">No se pudo cargar el documento. Recarga en unos segundos o escríbenos a contacto@belaralab.com.</p>';
+    wrap.querySelector('main').innerHTML='<p style="text-align:center">'+T.err+'</p>';
   });
 })();
