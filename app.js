@@ -157,7 +157,7 @@
 (function(){
   // Configuración: reemplaza estos valores cuando estén listos.
   var CONFIG={
-    webhook:'URL_WEBHOOK',   // Webhook de entrada de GHL que recibe cada contacto
+    webhook:'https://services.leadconnectorhq.com/hooks/aSUO0uiYXhgB18eDAZlo/webhook-trigger/ef27e4fa-8c06-44d8-b4fc-9ee99fdd9efb',   // Webhook de entrada de GHL que recibe cada contacto
     agente:'URL_AGENTE'      // Enlace de WhatsApp del agente de Belara
   };
   function set(u){ return u && u.indexOf('URL_')!==0; }
