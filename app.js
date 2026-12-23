@@ -185,7 +185,7 @@
     es:{
       q:{
         profesionales:['¿Cuántas profesionales atienden en tu clínica?','Médicas, enfermeras, cosmetólogas.',['1','2 o 3','4 o 5','6 o más']],
-        consultas:['¿Cuántas consultas nuevas reciben al mes por WhatsApp e Instagram?','Una estimación basta.',['Menos de 50','Entre 50 y 150','Entre 150 y 300','Más de 300']],
+        consultas:['¿Cuántas consultas nuevas reciben al mes por todos sus canales (WhatsApp, Instagram, web…)?','Una estimación basta.',['Menos de 50','Entre 50 y 150','Entre 150 y 300','Más de 300']],
         ticketCLP:['¿Cuánto vale en promedio un tratamiento en tu clínica?','Por sesión o procedimiento, en pesos chilenos.',['Menos de $80.000','Entre $80.000 y $150.000','Entre $150.000 y $300.000','Más de $300.000']],
         ticketEUR:['¿Cuánto cuesta de media un tratamiento en tu clínica?','Por sesión o procedimiento, en euros.',['Menos de 80 €','Entre 80 y 150 €','Entre 150 y 300 €','Más de 300 €']],
         quien:['¿Quién responde hoy los mensajes de pacientes?','',['Una recepcionista dedicada','La profesional, entre paciente y paciente','Quien pueda, cuando puede','Un asistente automático']],
@@ -224,7 +224,7 @@
     },
     esES:{
       q:{
-        consultas:['¿Cuántas consultas nuevas recibís al mes por WhatsApp e Instagram?','Con una estimación basta.',null],
+        consultas:['¿Cuántas consultas nuevas recibís al mes por todos vuestros canales (WhatsApp, Instagram, web…)?','Con una estimación basta.',null],
         tiempo:['En horario de atención, ¿cuánto tardáis normalmente en responder?','',null],
         precio:['Cuando preguntan un precio, ¿qué soléis responder?','',['El precio o un rango, y proponemos un horario','El precio, sin proponer horario','Que venga a una valoración, sin dar precio','Depende de quién responda']],
         seguimiento:['Si alguien pregunta y no pide cita, ¿le volvéis a escribir?','',null],
@@ -244,7 +244,7 @@
     en:{
       q:{
         profesionales:['How many practitioners work at your clinic?','Doctors, nurses, aestheticians.',['1','2 or 3','4 or 5','6 or more']],
-        consultas:['How many new enquiries do you get each month on WhatsApp and Instagram?','An estimate is fine.',['Fewer than 50','50 to 150','150 to 300','More than 300']],
+        consultas:['How many new enquiries do you get each month across all your channels (WhatsApp, Instagram, web…)?','An estimate is fine.',['Fewer than 50','50 to 150','150 to 300','More than 300']],
         ticketCLP:['What does a treatment cost on average at your clinic?','Per session or procedure, in Chilean pesos.',['Under $80,000','$80,000 to $150,000','$150,000 to $300,000','Over $300,000']],
         ticketEUR:['What does a treatment cost on average at your clinic?','Per session or procedure, in euros.',['Under €80','€80 to €150','€150 to €300','Over €300']],
         quien:['Who replies to patient messages today?','',['A dedicated receptionist','The practitioner, between patients','Whoever can, when they can','An automated assistant']],
